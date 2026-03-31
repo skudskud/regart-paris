@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lara &mdash; Guide-conf&eacute;renci&egrave;re &agrave; Paris</title>
+  <meta name="description" content="Visites guid&eacute;es d'art et d'histoire &agrave; Paris. Mus&eacute;es, quartiers, monuments. Exp&eacute;riences priv&eacute;es et sur mesure.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="site-header">
+    <nav class="nav">
+      <a href="/" class="nav__brand">Lara Breuilh <span class="nav__brand-sub">&mdash; Reg'art ❤️‍🔥</span></a>
+      <button class="nav__toggle" aria-label="Menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav__links">
+        <li><a href="#visites">Visites</a></li>
+        <li><a href="#about">Qui suis-je</a></li>
+        <li><a href="#contact" class="nav__cta">R&eacute;servation</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__content reveal">
+      <p class="hero__overline">Guide-conf&eacute;renci&egrave;re &agrave; Paris</p>
+      <h1 class="hero__title">
+        D&eacute;couvrir Paris<br>
+        <em>autrement</em>
+      </h1>
+      <p class="hero__subtitle">
+        Visites guid&eacute;es d'art et d'histoire &mdash; mus&eacute;es, quartiers, monuments.
+        <br>Des parcours vivants, intimes et sur mesure.
+      </p>
+      <div class="hero__actions">
+        <a href="#visites" class="btn btn--primary">D&eacute;couvrir les visites</a>
+        <a href="#contact" class="btn btn--outline">R&eacute;server</a>
+      </div>
+    </div>
+    <div class="hero__image reveal--scale">
+      <img src="images/IMG_4432.jpg" alt="Lara, guide-conf&eacute;renci&egrave;re, devant le Passe-Muraille &agrave; Montmartre">
+    </div>
+  </section>
+
+  <!-- INTRO BAND -->
+  <section class="intro">
+    <div class="intro__inner">
+      <div class="intro__text reveal">
+        <p class="intro__lead">
+          Passionn&eacute;e d'art et d'histoire, je vous invite &agrave; parcourir Paris
+          &agrave; travers des <em>visites vivantes et conviviales</em> &mdash;
+          des grands mus&eacute;es aux recoins les plus secrets de la ville.
+        </p>
+      </div>
+      <div class="intro__details reveal reveal--delay-2">
+        <div class="intro__detail">
+          <span class="intro__number" data-count="11">0</span>
+          <span class="intro__label">visites propos&eacute;es</span>
+        </div>
+        <div class="intro__detail">
+          <span class="intro__number" data-count="3">0</span>
+          <span class="intro__label">formules &mdash; priv&eacute;e, groupe, sur mesure</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISITES SECTION -->
+  <section class="visites" id="visites">
+    <header class="section-header reveal">
+      <p class="section-header__overline">Programme</p>
+      <h2 class="section-header__title">Les visites</h2>
+      <div class="section-divider"></div>
+      <p class="section-header__subtitle">
+        Chaque visite est une <em>exp&eacute;rience</em> &mdash; un regard singulier sur l'art, l'histoire et la beaut&eacute; de Paris.
+      </p>
+    </header>
+
+    <div class="visites__grid stagger-children reveal">
+
+      <!-- Row 1: Rodin(2) + Gustave Moreau(1) = 3 -->
+      <a href="visites/musee-rodin.html" class="visite-card visite-card--featured">
+        <div class="visite-card__image">
+          <img src="images/visites/musee-rodin.jpg" alt="Le Penseur de Rodin dans les jardins du mus&eacute;e">
+        </div>
+        <div class="visite-card__body">
+          <span class="visite-card__tag">Mus&eacute;e</span>
+          <h3 class="visite-card__title">Mus&eacute;e Rodin</h3>
+          <p class="visite-card__excerpt">Sculptures, jardins et l'univers d'Auguste Rodin dans l'&eacute;crin de l'H&ocirc;tel Biron.</p>
+          <span class="visite-card__link">D&eacute;couvrir &rarr;</span>
+        </div>
+      </a>
+
+      <a href="visites/musee-gustave-moreau.html" class="visite-card">
+        <div class="visite-card__image">
+          <img src="images/visites/gustave-moreau.jpg" alt="Peinture symboliste au mus&eacute;e Gustave Moreau">
+        </div>
+        <div class="visite-card__body">
+          <span class="visite-card__tag">Mus&eacute;e</span>
+          <h3 class="visite-card__title">Mus&eacute;e Gustave Moreau</h3>
+          <p class="visite-card__excerpt">Plongez dans l'atelier-mus&eacute;e du ma&icirc;tre du symbolisme, fig&eacute; dans le temps.</p>
+          <span class="visite-card__link">D&eacute;couvrir &rarr;</span>
+        </div>
+      </a>
+
+      <!-- Row 2: Art Moderne(1) + P&egrave;re Lachaise(1) + Notre-Dame(1) = 3 -->
+      <a href="visites/musee-art-moderne.html" class="visite-card">
+        <div class="visite-card__image">
+          <img src="images/visites/art-moderne.jpg" alt="Art moderne abstrait">
+        </div>
+        <div class="visite-card__body">
+          <span class="visite-card__tag">Mus&eacute;e</span>
+          <h3 class="visite-card__title">Mus&eacute;e d'Art Moderne de Paris</h3>
+          <p class="visite-card__excerpt">De Matisse &agrave; l'art contemporain, un panorama unique de la cr&eacute;ation moderne.</p>
+          <span class="visite-card__link">D&eacute;couvrir &rarr;</span>
+        </div>
+      </a>
+
+      <a href="visites/pere-lachaise.html" class="visite-card">
+        <div class="visite-card__image">
+          <img src="images/visites/pere-lachaise.jpg" alt="All&eacute;es du cimeti&egrave;re du P&egrave;re Lachaise">
+        </div>
+        <div class="visite-card__body">
+          <span class="visite-card__tag">Quartier</span>
+          <h3 class="visite-card__title">Cimeti&egrave;re du P&egrave;re Lachaise</h3>
+          <p class="visite-card__excerpt">Une promenade entre art et m&eacute;moire, sur les pas des plus grands noms de l'histoire.</p>
+          <span class="visite-card__link">D&eacute;couvrir &rarr;</span>
+        </div>
+      </a>
+
+      <a href="visites/notre-dame.html" class="visite-card">
+        <div class="visite-card__image">
+          <img src="images/visites/notre-dame.jpg" alt="Gargouille de Notre-Dame surplombant Paris">
+        </div>
+        <div class="visite-card__body">
+          <span class="visite-card__tag">Monument</span>
+          <h3 class="visite-card__title">Notre-Dame de Paris</h3>
+          <p class="visite-card__excerpt">La cath&eacute;drale ressuscit&eacute;e &mdash; chef-d'&oelig;uvre gothique et symbole de Paris.</p>
+          <span class="visite-card__link">D&eacute;couvrir &rarr;</span>
+        </div>
+      </a>
+
+      <!-- Row 3: &Icirc;le de la Cit&eacute;(1) + Montmartre(2) = 3 -->
+      <a href="visites/ile-de-la-cite.html" class="visite-card">
+        <div class="visite-card__image">
+          <img src="images/visites/ile-de-la-cite.jpg" alt="Pont Neuf et la Seine &agrave; l'&Icirc;le de la Cit&eacute;">
+        </div>
+        <div class="visite-card__body">
+          <span class="visite-card__tag">Quartier</span>
+          <h3 class="visite-card__title">&Icirc;le de la Cit&eacute;</h3>
+          <p class="visite-card__excerpt">Le berceau de Paris &mdash; de la Sainte-Chapelle &agrave; la Conciergerie, 2000 ans d'histoire.</p>
+          <span class="visite-card__link">D&eacute;couvrir &rarr;</span>
+        </div>
+      </a>
+
+      <a href="visites/montmartre.html" class="visite-card visite-card--featured">
+        <div class="visite-card__image">
+          <img src="images/visites/montmartre.jpg" alt="Basilique du Sacr&eacute;-C&oelig;ur de Montmartre">
+        </div>
+        <div class="visite-card__body">
+          <span class="visite-card__tag">Quartier</span>
+          <h3 class="visite-card__title">Montmartre</h3>
+          <p class="visite-card__excerpt">La butte l&eacute;gendaire, ses artistes, ses vignes et ses secrets bien gard&eacute;s.</p>
+          <span class="visite-card__link">D&eacute;couvrir &rarr;</span>
+        </div>
+      </a>
+
+      <!-- Row 4: Tuileries(1) + Op&eacute;ra(1) + Orsay(1) = 3 -->
+      <a href="visites/tuileries.html" class="visite-card">
+        <div class="visite-card__image">
+          <img src="images/visites/tuileries.jpg" alt="Le Louvre et la pyramide depuis les Tuileries">
+        </div>
+        <div class="visite-card__body">
+          <span class="visite-card__tag">Quartier</span>
+          <h3 class="visite-card__title">Les Tuileries</h3>
+          <p class="visite-card__excerpt">Du Louvre &agrave; la Concorde, une travers&eacute;e royale entre jardins et perspectives.</p>
+          <span class="visite-card__link">D&eacute;couvrir &rarr;</span>
+        </div>
+      </a>
+
+      <a href="visites/quartier-opera.html" class="visite-card">
+        <div class="visite-card__image">
+          <img src="images/visites/opera-garnier.jpg" alt="D&ocirc;me et fa&ccedil;ade de l'Op&eacute;ra Garnier">
+        </div>
+        <div class="visite-card__body">
+          <span class="visite-card__tag">Quartier</span>
+          <h3 class="visite-card__title">Le quartier de l'Op&eacute;ra</h3>
+          <p class="visite-card__excerpt">Fastes du Second Empire, grands boulevards et le palais Garnier dans toute sa splendeur.</p>
+          <span class="visite-card__link">D&eacute;couvrir &rarr;</span>
+        </div>
+      </a>
+
+      <a href="visites/musee-orsay.html" class="visite-card">
+        <div class="visite-card__image">
+          <img src="images/visites/musee-orsay.jpg" alt="Horloge monumentale du mus&eacute;e d'Orsay">
+        </div>
+        <div class="visite-card__body">
+          <span class="visite-card__tag">Mus&eacute;e</span>
+          <h3 class="visite-card__title">Mus&eacute;e d'Orsay</h3>
+          <p class="visite-card__excerpt">Impressionnisme, post-impressionnisme et Art nouveau dans une gare transform&eacute;e en temple de l'art.</p>
+          <span class="visite-card__link">D&eacute;couvrir &rarr;</span>
+        </div>
+      </a>
+
+      <!-- Row 5: Luxembourg(2) + (empty 1 is fine, last row) -->
+      <a href="visites/musee-luxembourg.html" class="visite-card visite-card--featured">
+        <div class="visite-card__image">
+          <img src="images/visites/musee-luxembourg.jpg" alt="Palais du Luxembourg et ses jardins">
+        </div>
+        <div class="visite-card__body">
+          <span class="visite-card__tag">Exposition</span>
+          <h3 class="visite-card__title">&laquo;&nbsp;Leonora Carrington&nbsp;&raquo; au Mus&eacute;e du Luxembourg</h3>
+          <p class="visite-card__excerpt">L'univers surr&eacute;aliste et magique de Leonora Carrington, artiste visionnaire.</p>
+          <span class="visite-card__link">D&eacute;couvrir &rarr;</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- FORMULES -->
+  <section class="formules">
+    <header class="section-header reveal">
+      <p class="section-header__overline">Formules</p>
+      <h2 class="section-header__title">Comment visiter</h2>
+      <div class="section-divider"></div>
+    </header>
+    <div class="formules__grid stagger-children reveal">
+      <div class="formule-card">
+        <span class="formule-card__number">01</span>
+        <h3 class="formule-card__title">Visite priv&eacute;e</h3>
+        <p class="formule-card__text">
+          En couple, en famille ou entre amis &mdash; une d&eacute;couverte
+          <em>intime et personnalis&eacute;e</em> de Paris, &agrave; votre rythme.
+        </p>
+      </div>
+      <div class="formule-card">
+        <span class="formule-card__number">02</span>
+        <h3 class="formule-card__title">Visite en groupe</h3>
+        <p class="formule-card__text">
+          Comit&eacute;s d'entreprise, associations, groupes scolaires &mdash;
+          une sortie culturelle <em>cl&eacute; en main</em>, adapt&eacute;e &agrave; votre projet.
+        </p>
+      </div>
+      <div class="formule-card">
+        <span class="formule-card__number">03</span>
+        <h3 class="formule-card__title">Sur mesure</h3>
+        <p class="formule-card__text">
+          Un parcours <em>enti&egrave;rement cr&eacute;&eacute; pour vous</em> &mdash;
+          selon vos envies, vos centres d'int&eacute;r&ecirc;t et le temps dont vous disposez.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about__inner">
+      <div class="about__image reveal--left">
+        <img src="images/ef9c9138-4c1a-44a6-b648-02bb2a9360c6.JPG" alt="Lara, guide-conf&eacute;renci&egrave;re agr&eacute;&eacute;e">
+      </div>
+      <div class="about__text reveal--right">
+        <p class="section-header__overline">Qui suis-je</p>
+        <h2 class="about__title">Lara</h2>
+        <p class="about__subtitle"><em>Guide-conf&eacute;renci&egrave;re agr&eacute;&eacute;e</em></p>
+        <p class="about__body">
+          Dipl&ocirc;m&eacute;e en histoire de l'art, je suis guide-conf&eacute;renci&egrave;re
+          professionnelle &agrave; Paris. Mon approche m&ecirc;le rigueur historique
+          et passion pour la narration &mdash; chaque visite est pens&eacute;e comme
+          un <em>r&eacute;cit vivant</em>, o&ugrave; l'art, l'architecture et les anecdotes
+          se r&eacute;pondent pour faire vibrer la ville.
+        </p>
+        <p class="about__body">
+          Je crois que d&eacute;couvrir Paris, c'est avant tout une
+          <em>exp&eacute;rience sensible</em> &mdash; un moment de partage, de curiosit&eacute;
+          et d'&eacute;merveillement.
+        </p>
+        <div class="about__trust">
+          <img src="images/logo-fngic.png" alt="Membre de la FNGIC" class="about__fngic">
+          <span>Membre de la F&eacute;d&eacute;ration Nationale des Guides Interpr&egrave;tes et Conf&eacute;renciers</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTO MARQUEE -->
+  <section class="marquee">
+    <div class="marquee__track">
+      <img src="images/IMG_3880.jpg" alt="Centre Pompidou">
+      <img src="images/d50a4202-33b2-4fe2-a44d-0a42e3a6c075.JPG" alt="Street art Paris">
+      <img src="images/IMG_4806.jpg" alt="Montmartre">
+      <img src="images/IMG_1013.jpg" alt="Art en plein air">
+      <img src="images/IMG_4808.jpg" alt="Mus&eacute;e">
+      <img src="images/38ac592a-99bd-4e52-9937-3d2dd14564e9.JPG" alt="Voyage">
+      <img src="images/7c753993-977f-405d-a6bd-1f37ff39d4d6.JPG" alt="BnF">
+      <img src="images/IMG_3878.jpg" alt="Portrait">
+      <img src="images/IMG_3880.jpg" alt="Centre Pompidou" aria-hidden="true">
+      <img src="images/d50a4202-33b2-4fe2-a44d-0a42e3a6c075.JPG" alt="Street art Paris" aria-hidden="true">
+      <img src="images/IMG_4806.jpg" alt="Montmartre" aria-hidden="true">
+      <img src="images/IMG_1013.jpg" alt="Art en plein air" aria-hidden="true">
+      <img src="images/IMG_4808.jpg" alt="Mus&eacute;e" aria-hidden="true">
+      <img src="images/38ac592a-99bd-4e52-9937-3d2dd14564e9.JPG" alt="Voyage" aria-hidden="true">
+      <img src="images/7c753993-977f-405d-a6bd-1f37ff39d4d6.JPG" alt="BnF" aria-hidden="true">
+      <img src="images/IMG_3878.jpg" alt="Portrait" aria-hidden="true">
+    </div>
+  </section>
+
+  <!-- CONTACT / CTA -->
+  <section class="contact" id="contact">
+    <div class="contact__inner reveal">
+      <p class="section-header__overline">R&eacute;servation</p>
+      <h2 class="contact__title">Envie de d&eacute;couvrir Paris&nbsp;?</h2>
+      <p class="contact__text">
+        Contactez-moi pour organiser votre visite guid&eacute;e &mdash;
+        <em>priv&eacute;e, en groupe ou sur mesure</em>.
+      </p>
+      <a href="mailto:larabreuilh@hotmail.fr" class="btn btn--primary btn--large">
+        &Eacute;crivez-moi
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <span class="footer__name">Lara Breuilh <span style="font-weight:400;opacity:0.6">&mdash;</span> Reg'art</span>
+        <span class="footer__tagline">Guide-conf&eacute;renci&egrave;re &agrave; Paris</span>
+        <img src="images/logo-fngic.png" alt="F&eacute;d&eacute;ration Nationale des Guides Interpr&egrave;tes et Conf&eacute;renciers" class="footer__fngic">
+        <div class="footer__social">
+          <a href="https://www.instagram.com/regart.co/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://www.facebook.com/people/Regart/100090727040666/" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/company/reg-art/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__heading">Quartiers</h4>
+        <ul>
+          <li><a href="visites/montmartre.html">Montmartre</a></li>
+          <li><a href="visites/ile-de-la-cite.html">&Icirc;le de la Cit&eacute;</a></li>
+          <li><a href="visites/tuileries.html">Les Tuileries</a></li>
+          <li><a href="visites/quartier-opera.html">Le quartier de l'Op&eacute;ra</a></li>
+          <li><a href="visites/pere-lachaise.html">Cimeti&egrave;re du P&egrave;re Lachaise</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__heading">Mus&eacute;es &amp; Monuments</h4>
+        <ul>
+          <li><a href="visites/musee-rodin.html">Mus&eacute;e Rodin</a></li>
+          <li><a href="visites/musee-gustave-moreau.html">Mus&eacute;e Gustave Moreau</a></li>
+          <li><a href="visites/musee-art-moderne.html">Mus&eacute;e d'Art Moderne</a></li>
+          <li><a href="visites/musee-orsay.html">Mus&eacute;e d'Orsay</a></li>
+          <li><a href="visites/notre-dame.html">Notre-Dame de Paris</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__heading">Exposition</h4>
+        <ul>
+          <li><a href="visites/musee-luxembourg.html">Leonora Carrington &mdash; Mus&eacute;e du Luxembourg</a></li>
+        </ul>
+        <h4 class="footer__heading footer__heading--mt">Infos</h4>
+        <ul>
+          <li><a href="mentions-legales.html">Mentions l&eacute;gales</a></li>
+          <li><a href="mailto:larabreuilh@hotmail.fr">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; 2025 Lara &mdash; Guide-conf&eacute;renci&egrave;re &agrave; Paris</p>
+    </div>
+  </footer>
+
+  <script>
+    /* ---- MOBILE NAV ---- */
+    const toggle = document.querySelector('.nav__toggle');
+    const links = document.querySelector('.nav__links');
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', !open);
+      links.classList.toggle('nav__links--open');
+      document.body.classList.toggle('no-scroll');
+    });
+    document.querySelectorAll('.nav__links a').forEach(link => {
+      link.addEventListener('click', () => {
+        links.classList.remove('nav__links--open');
+        toggle.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('no-scroll');
+      });
+    });
+
+    /* ---- HEADER HIDE/SHOW ON SCROLL ---- */
+    const header = document.querySelector('.site-header');
+    let lastY = 0;
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      header.classList.toggle('site-header--scrolled', y > 60);
+      header.classList.toggle('site-header--hidden', y > lastY && y > 400);
+      lastY = y;
+    }, { passive: true });
+
+    /* ---- SCROLL REVEAL (IntersectionObserver) ---- */
+    const revealEls = document.querySelectorAll('.reveal, .reveal--left, .reveal--right, .reveal--scale');
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('reveal--visible');
+          revealObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => revealObs.observe(el));
+
+    /* ---- COUNTER ANIMATION ---- */
+    const counters = document.querySelectorAll('[data-count]');
+    let countersDone = false;
+    const counterObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting && !countersDone) {
+          countersDone = true;
+          counters.forEach(c => {
+            const target = parseInt(c.dataset.count, 10);
+            const duration = 1200;
+            const start = performance.now();
+            const tick = (now) => {
+              const elapsed = now - start;
+              const progress = Math.min(elapsed / duration, 1);
+              const eased = 1 - Math.pow(1 - progress, 3);
+              c.textContent = Math.round(eased * target);
+              if (progress < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+          });
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(c => counterObs.observe(c));
+
+    /* ---- PARALLAX ON HERO IMAGE ---- */
+    const heroImg = document.querySelector('.hero__image img');
+    if (heroImg && window.matchMedia('(min-width: 721px)').matches) {
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        if (y < window.innerHeight) {
+          heroImg.style.transform = `translateY(${y * 0.08}px) scale(1)`;
+        }
+      }, { passive: true });
+    }
+
+    /* ---- SMOOTH ANCHOR SCROLLING ---- */
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href');
+        if (id.length < 2) return;
+        const target = document.querySelector(id);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    /* ---- MAGNETIC BUTTON EFFECT ---- */
+    document.querySelectorAll('.btn--primary, .btn--outline').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        btn.style.transform = `translateY(-2px) translate(${x * 0.15}px, ${y * 0.15}px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = '';
+      });
+    });
+
+    /* ---- VISITE CARD TILT ON HOVER ---- */
+    document.querySelectorAll('.visite-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `translateY(-6px) perspective(600px) rotateX(${y * -4}deg) rotateY(${x * 4}deg)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    /* ---- CONFETTI ENGINE ---- */
+    function launchConfetti() {
+      const canvas = document.createElement('canvas');
+      canvas.className = 'confetti-canvas';
+      document.body.appendChild(canvas);
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#2F3EFF', '#FFD700', '#FF6B6B', '#4ECDC4', '#F5F0EB', '#FF3E8A', '#1A1A1A'];
+      const pieces = [];
+      const total = 150;
+
+      for (let i = 0; i < total; i++) {
+        pieces.push({
+          x: canvas.width * 0.5 + (Math.random() - 0.5) * canvas.width * 0.6,
+          y: canvas.height * 0.4,
+          vx: (Math.random() - 0.5) * 16,
+          vy: -Math.random() * 18 - 4,
+          w: Math.random() * 10 + 4,
+          h: Math.random() * 6 + 3,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          rotationSpeed: (Math.random() - 0.5) * 12,
+          gravity: 0.35 + Math.random() * 0.15,
+          opacity: 1,
+          decay: 0.008 + Math.random() * 0.006,
+        });
+      }
+
+      let frame;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        pieces.forEach(p => {
+          if (p.opacity <= 0) return;
+          alive = true;
+          p.vy += p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.99;
+          p.rotation += p.rotationSpeed;
+          p.opacity -= p.decay;
+          if (p.opacity < 0) p.opacity = 0;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          ctx.globalAlpha = p.opacity;
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        if (alive) {
+          frame = requestAnimationFrame(animate);
+        } else {
+          cancelAnimationFrame(frame);
+          canvas.remove();
+        }
+      }
+      frame = requestAnimationFrame(animate);
+    }
+
+    /* ---- ECRIVEZ-MOI CONFETTI (on CTA click) ---- */
+    const ctaBtn = document.querySelector('.contact .btn--primary');
+    if (ctaBtn) {
+      ctaBtn.addEventListener('click', (e) => {
+        launchConfetti();
+        showToast('Ouverture de votre messagerie...');
+      });
+    }
+
+    /* ---- TOAST NOTIFICATION ---- */
+    function showToast(msg) {
+      let toast = document.querySelector('.toast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.className = 'toast';
+        document.body.appendChild(toast);
+      }
+      toast.textContent = msg;
+      requestAnimationFrame(() => {
+        toast.classList.add('toast--visible');
+        setTimeout(() => toast.classList.remove('toast--visible'), 3000);
+      });
+    }
+
+    /* ---- HERO TEXT REVEAL (typewriter-like stagger) ---- */
+    const heroContent = document.querySelector('.hero__content');
+    if (heroContent) {
+      heroContent.classList.add('reveal--visible');
+    }
+    const heroImage = document.querySelector('.hero__image');
+    if (heroImage) {
+      setTimeout(() => heroImage.classList.add('reveal--visible'), 200);
+    }
+  </script>
+
+</body>
+</html>

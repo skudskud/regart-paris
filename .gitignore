@@ -1,0 +1,17 @@
+# Original source images in root (duplicates of images/ folder)
+*.HEIC
+/38ac592a-99bd-4e52-9937-3d2dd14564e9.JPG
+/7c753993-977f-405d-a6bd-1f37ff39d4d6.JPG
+/IMG_1013.HEIC
+/IMG_3878.jpg
+/IMG_3880.jpg
+/IMG_4432.jpg
+/IMG_4806.jpg
+/IMG_4808.jpg
+/LOGO-FNGIC-705x278.png
+/d50a4202-33b2-4fe2-a44d-0a42e3a6c075.JPG
+/ef9c9138-4c1a-44a6-b648-02bb2a9360c6.JPG
+
+# OS
+.DS_Store
+Thumbs.db

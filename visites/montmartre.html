@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Montmartre &mdash; Lara, guide-conf&eacute;renci&egrave;re &agrave; Paris</title>
+  <meta name="description" content="Visite guid&eacute;e de Montmartre &agrave; Paris. La butte l&eacute;gendaire, ses artistes, ses vignes et ses secrets bien gard&eacute;s.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .visit-hero { position: relative; height: 70vh; min-height: 500px; overflow: hidden; }
+    .visit-hero img { width: 100%; height: 100%; object-fit: cover; }
+    .visit-hero__overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.1) 60%); }
+    .visit-hero__content { position: absolute; bottom: 0; left: 0; right: 0; padding: var(--space-2xl) var(--space-lg); max-width: var(--max-w); margin: 0 auto; color: white; }
+    .visit-hero__tag { font-size: 0.72rem; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase; color: rgba(255,255,255,0.7); margin-bottom: var(--space-sm); }
+    .visit-hero__title { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 300; letter-spacing: -0.03em; line-height: 1.1; }
+
+    .visit-content { max-width: var(--max-w); margin: 0 auto; padding: var(--space-2xl) var(--space-lg); display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-2xl); }
+    .visit-body h2 { font-size: 1.5rem; font-weight: 400; letter-spacing: -0.02em; margin-bottom: var(--space-md); margin-top: var(--space-xl); }
+    .visit-body h2:first-child { margin-top: 0; }
+    .visit-body p { font-size: 1.05rem; color: var(--color-ink-soft); line-height: 1.8; margin-bottom: var(--space-md); }
+    .visit-body em { color: var(--color-ink); font-weight: 500; }
+    .visit-body ul { padding-left: 0; margin-bottom: var(--space-lg); }
+    .visit-body li { font-size: 1rem; color: var(--color-ink-soft); line-height: 1.8; padding-left: 1.5rem; position: relative; margin-bottom: 0.5rem; }
+    .visit-body li::before { content: ''; position: absolute; left: 0; top: 0.75rem; width: 6px; height: 1px; background: var(--color-accent); }
+
+    .visit-sidebar { position: sticky; top: calc(var(--header-h) + var(--space-lg)); align-self: start; }
+    .visit-info { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-lg); margin-bottom: var(--space-lg); }
+    .visit-info__title { font-size: 0.72rem; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--color-accent); margin-bottom: var(--space-md); }
+    .visit-info__row { display: flex; justify-content: space-between; padding: var(--space-sm) 0; border-bottom: 1px solid var(--color-border-md); font-size: 0.92rem; }
+    .visit-info__row:last-child { border-bottom: none; }
+    .visit-info__label { color: var(--color-ink-muted); }
+    .visit-info__value { font-weight: 500; text-align: right; }
+
+    .reservation { max-width: var(--max-w-sm); margin: 0 auto; padding: var(--space-3xl) var(--space-lg); }
+    .reservation__title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; letter-spacing: -0.03em; text-align: center; margin-bottom: var(--space-xs); }
+    .reservation__subtitle { text-align: center; color: var(--color-ink-soft); margin-bottom: var(--space-2xl); font-size: 1.05rem; }
+    .form { display: grid; gap: var(--space-md); }
+    .form__group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form__row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
+    .form__label { font-size: 0.75rem; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--color-ink-muted); }
+    .form__input, .form__select, .form__textarea { font-family: var(--font); font-size: 1rem; padding: 0.9rem 0; border: none; border-bottom: 1px solid var(--color-border); background: transparent; color: var(--color-ink); transition: border-color 0.3s; outline: none; width: 100%; }
+    .form__input:focus, .form__select:focus, .form__textarea:focus { border-bottom-color: var(--color-accent); }
+    .form__textarea { resize: vertical; min-height: 120px; line-height: 1.6; }
+    .form__select { appearance: none; cursor: pointer; }
+    .form__submit { margin-top: var(--space-md); }
+
+    @media (max-width: 768px) {
+      .visit-content { grid-template-columns: 1fr; }
+      .visit-sidebar { position: static; }
+      .form__row { grid-template-columns: 1fr; }
+      .visit-hero { height: 50vh; min-height: 350px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav">
+      <a href="../index.html" class="nav__brand">Lara Breuilh <span class="nav__brand-sub">&mdash; Reg'art ❤️‍🔥</span></a>
+      <button class="nav__toggle" aria-label="Menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav__links">
+        <li><a href="../index.html#visites">Visites</a></li>
+        <li><a href="../index.html#about">Qui suis-je</a></li>
+        <li><a href="#reservation" class="nav__cta">R&eacute;servation</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="visit-hero">
+    <img src="../images/visites/montmartre.jpg" alt="Montmartre &mdash; la butte l&eacute;gendaire de Paris">
+    <div class="visit-hero__overlay"></div>
+    <div class="visit-hero__content">
+      <p class="visit-hero__tag">Quartier</p>
+      <h1 class="visit-hero__title">Montmartre</h1>
+    </div>
+  </section>
+
+  <section class="visit-content">
+    <div class="visit-body reveal">
+      <h2>La visite</h2>
+      <p>
+        La butte l&eacute;gendaire, ses artistes, ses vignes et ses secrets bien gard&eacute;s. Montmartre est le <em>village dans la ville</em> &mdash; un quartier qui a vu na&icirc;tre l'impressionnisme, accueilli les plus grands artistes du XX<sup>e</sup> si&egrave;cle et conserv&eacute; un charme unique loin de l'agitation parisienne.
+      </p>
+      <p>
+        Des ruelles pav&eacute;es aux escaliers secrets, cette promenade vous r&eacute;v&egrave;lera le Montmartre des artistes et des po&egrave;tes, bien au-del&agrave; des clich&eacute;s touristiques. Un parcours vivant entre histoire, art et anecdotes savoureuses.
+      </p>
+
+      <h2>Ce que vous d&eacute;couvrirez</h2>
+      <ul>
+        <li>Le Sacr&eacute;-C&oelig;ur et son panorama</li>
+        <li>La Place du Tertre et les artistes</li>
+        <li>Le Bateau-Lavoir de Picasso</li>
+        <li>Les vignes de Montmartre</li>
+        <li>Le Moulin de la Galette et les cabarets</li>
+      </ul>
+    </div>
+
+    <aside class="visit-sidebar reveal reveal--delay-2">
+      <div class="visit-info">
+        <h3 class="visit-info__title">Informations pratiques</h3>
+        <div class="visit-info__row">
+          <span class="visit-info__label">Dur&eacute;e</span>
+          <span class="visit-info__value">2h</span>
+        </div>
+        <div class="visit-info__row">
+          <span class="visit-info__label">Groupe</span>
+          <span class="visit-info__value">1-20 personnes</span>
+        </div>
+        <div class="visit-info__row">
+          <span class="visit-info__label">Rendez-vous</span>
+          <span class="visit-info__value">M&eacute;tro Abbesses ou Anvers</span>
+        </div>
+      </div>
+      <a href="#reservation" class="btn btn--primary" style="width:100%;text-align:center;">R&eacute;server cette visite</a>
+    </aside>
+  </section>
+
+  <section class="reservation reveal" id="reservation">
+    <h2 class="reservation__title">R&eacute;server cette visite</h2>
+    <p class="reservation__subtitle">Montmartre &mdash; remplissez le formulaire ci-dessous</p>
+    <form class="form" action="#" method="get" onsubmit="return false;">
+      <div class="form__row">
+        <div class="form__group">
+          <label class="form__label" for="name">Nom complet</label>
+          <input class="form__input" type="text" id="name" name="name" placeholder="Votre nom" required>
+        </div>
+        <div class="form__group">
+          <label class="form__label" for="email">Email</label>
+          <input class="form__input" type="email" id="email" name="email" placeholder="votre@email.com" required>
+        </div>
+      </div>
+      <div class="form__row">
+        <div class="form__group">
+          <label class="form__label" for="phone">T&eacute;l&eacute;phone</label>
+          <input class="form__input" type="tel" id="phone" name="phone" placeholder="06 12 34 56 78">
+        </div>
+        <div class="form__group">
+          <label class="form__label" for="date">Date souhait&eacute;e</label>
+          <input class="form__input" type="date" id="date" name="date" required>
+        </div>
+      </div>
+      <div class="form__group">
+        <label class="form__label" for="people">Nombre de personnes</label>
+        <select class="form__select" id="people" name="people" required>
+          <option value="" disabled selected>Choisir</option>
+          <option value="1">1 personne</option>
+          <option value="2">2 personnes</option>
+          <option value="3">3 personnes</option>
+          <option value="4">4 personnes</option>
+          <option value="5">5 personnes</option>
+          <option value="6">6 personnes</option>
+          <option value="7">7 personnes</option>
+          <option value="8">8 personnes</option>
+        </select>
+      </div>
+      <div class="form__group">
+        <label class="form__label" for="message">Message</label>
+        <textarea class="form__textarea" id="message" name="message" placeholder="Pr&eacute;cisez vos attentes, questions ou besoins particuliers&hellip;"></textarea>
+      </div>
+      <button type="submit" class="btn btn--primary btn--large form__submit">Envoyer la demande</button>
+    </form>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <span class="footer__name">Lara Breuilh <span style="font-weight:400;opacity:0.6">&mdash;</span> Reg'art</span>
+        <span class="footer__tagline">Guide-conf&eacute;renci&egrave;re &agrave; Paris</span>
+        <img src="../images/logo-fngic.png" alt="FNGIC" class="footer__fngic">
+        <div class="footer__social">
+          <a href="https://www.instagram.com/regart.co/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://www.facebook.com/people/Regart/100090727040666/" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/company/reg-art/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__heading">Quartiers</h4>
+        <ul>
+          <li><a href="montmartre.html">Montmartre</a></li>
+          <li><a href="ile-de-la-cite.html">&Icirc;le de la Cit&eacute;</a></li>
+          <li><a href="pere-lachaise.html">Cimeti&egrave;re du P&egrave;re Lachaise</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__heading">Mus&eacute;es</h4>
+        <ul>
+          <li><a href="musee-rodin.html">Mus&eacute;e Rodin</a></li>
+          <li><a href="musee-gustave-moreau.html">Mus&eacute;e Gustave Moreau</a></li>
+          <li><a href="musee-art-moderne.html">Mus&eacute;e d'Art Moderne</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__heading">Infos</h4>
+        <ul>
+          <li><a href="../index.html">Accueil</a></li>
+          <li><a href="mailto:larabreuilh@hotmail.fr">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; 2025 Lara &mdash; Guide-conf&eacute;renci&egrave;re &agrave; Paris</p>
+    </div>
+  </footer>
+
+  <script>
+    /* ---- MOBILE NAV ---- */
+    const toggle = document.querySelector('.nav__toggle');
+    const links = document.querySelector('.nav__links');
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', !open);
+      links.classList.toggle('nav__links--open');
+      document.body.classList.toggle('no-scroll');
+    });
+    document.querySelectorAll('.nav__links a').forEach(link => {
+      link.addEventListener('click', () => {
+        links.classList.remove('nav__links--open');
+        toggle.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('no-scroll');
+      });
+    });
+
+    /* ---- HEADER HIDE/SHOW ---- */
+    const header = document.querySelector('.site-header');
+    let lastY = 0;
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      header.classList.toggle('site-header--scrolled', y > 60);
+      header.classList.toggle('site-header--hidden', y > lastY && y > 400);
+      lastY = y;
+    }, { passive: true });
+
+    /* ---- HERO PARALLAX ---- */
+    const heroImg = document.querySelector('.visit-hero img');
+    if (heroImg) {
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        if (y < window.innerHeight) heroImg.style.transform = 'scale(1.05) translateY(' + (y * 0.15) + 'px)';
+      }, { passive: true });
+    }
+
+    /* ---- SCROLL REVEAL ---- */
+    const revealEls = document.querySelectorAll('.reveal, .reveal--left, .reveal--right, .reveal--scale');
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('reveal--visible');
+          revealObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => revealObs.observe(el));
+
+    /* ---- CONFETTI ENGINE ---- */
+    function launchConfetti() {
+      const canvas = document.createElement('canvas');
+      canvas.style.cssText = 'position:fixed;inset:0;z-index:9999;pointer-events:none;';
+      document.body.appendChild(canvas);
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#2F3EFF','#FFD700','#FF6B6B','#4ECDC4','#F5F0EB','#FF3E8A','#1A1A1A'];
+      const pieces = [];
+      for (let i = 0; i < 150; i++) {
+        pieces.push({
+          x: canvas.width*0.5 + (Math.random()-0.5)*canvas.width*0.6,
+          y: canvas.height*0.4,
+          vx: (Math.random()-0.5)*16,
+          vy: -Math.random()*18 - 4,
+          w: Math.random()*10 + 4,
+          h: Math.random()*6 + 3,
+          color: colors[Math.floor(Math.random()*colors.length)],
+          rotation: Math.random()*360,
+          rs: (Math.random()-0.5)*12,
+          g: 0.35 + Math.random()*0.15,
+          opacity: 1,
+          decay: 0.008 + Math.random()*0.006,
+        });
+      }
+      let frame;
+      function animate() {
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        let alive = false;
+        pieces.forEach(p => {
+          if (p.opacity <= 0) return;
+          alive = true;
+          p.vy += p.g; p.x += p.vx; p.y += p.vy; p.vx *= 0.99;
+          p.rotation += p.rs; p.opacity -= p.decay;
+          if (p.opacity < 0) p.opacity = 0;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rotation * Math.PI / 180);
+          ctx.globalAlpha = p.opacity;
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+          ctx.restore();
+        });
+        if (alive) frame = requestAnimationFrame(animate);
+        else { cancelAnimationFrame(frame); canvas.remove(); }
+      }
+      frame = requestAnimationFrame(animate);
+    }
+
+    /* ---- FORM SUBMIT WITH CONFETTI ---- */
+    document.querySelector('.form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      launchConfetti();
+      // Show toast
+      let toast = document.querySelector('.toast');
+      if (!toast) { toast = document.createElement('div'); toast.className = 'toast'; document.body.appendChild(toast); }
+      toast.textContent = 'Merci ! Ouverture de votre messagerie...';
+      requestAnimationFrame(() => { toast.classList.add('toast--visible'); setTimeout(() => toast.classList.remove('toast--visible'), 3500); });
+      var f = this;
+      var name = f.querySelector('#name').value;
+      var email = f.querySelector('#email').value;
+      var phone = f.querySelector('#phone').value || 'Non renseigné';
+      var date = f.querySelector('#date').value;
+      var people = f.querySelector('#people').value;
+      var message = f.querySelector('#message').value || '';
+      var visit = document.querySelector('.visit-hero__title').textContent.trim();
+      var subject = encodeURIComponent('Demande de réservation — ' + visit);
+      var body = encodeURIComponent(
+        'Bonjour Lara,\n\n' +
+        'Je souhaite réserver la visite : ' + visit + '\n\n' +
+        'Nom : ' + name + '\n' +
+        'Email : ' + email + '\n' +
+        'Téléphone : ' + phone + '\n' +
+        'Date souhaitée : ' + date + '\n' +
+        'Nombre de personnes : ' + people + '\n\n' +
+        (message ? 'Message :\n' + message + '\n\n' : '') +
+        'Merci !\n'
+      );
+      setTimeout(() => {
+        window.location.href = 'mailto:larabreuilh@hotmail.fr?subject=' + subject + '&body=' + body;
+      }, 800);
+    });
+
+    /* ---- MAGNETIC BUTTONS ---- */
+    document.querySelectorAll('.btn--primary, .btn--outline').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        btn.style.transform = 'translateY(-2px) translate(' + (x*0.15) + 'px,' + (y*0.15) + 'px)';
+      });
+      btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+    });
+  </script>
+
+</body>
+</html>
