@@ -124,7 +124,9 @@
   <section class="reservation reveal" id="reservation">
     <h2 class="reservation__title">R&eacute;server cette visite</h2>
     <p class="reservation__subtitle">Mus&eacute;e Rodin &mdash; remplissez le formulaire ci-dessous</p>
-    <form class="form" action="#" method="get" onsubmit="return false;">
+    <form class="form" action="https://formspree.io/f/mlgongyv" method="POST">
+      <input type="hidden" name="_replyto" id="_replyto">
+      <input type="hidden" name="visite" value="Musée Rodin">
       <div class="form__row">
         <div class="form__group">
           <label class="form__label" for="name">Nom complet</label>
@@ -313,38 +315,45 @@
       frame = requestAnimationFrame(animate);
     }
 
-    /* ---- FORM SUBMIT WITH CONFETTI ---- */
+    /* ---- FORM SUBMIT WITH FORMSPREE + CONFETTI ---- */
     document.querySelector('.form').addEventListener('submit', function(e) {
       e.preventDefault();
-      launchConfetti();
-      // Show toast
-      let toast = document.querySelector('.toast');
-      if (!toast) { toast = document.createElement('div'); toast.className = 'toast'; document.body.appendChild(toast); }
-      toast.textContent = 'Merci ! Ouverture de votre messagerie...';
-      requestAnimationFrame(() => { toast.classList.add('toast--visible'); setTimeout(() => toast.classList.remove('toast--visible'), 3500); });
       var f = this;
-      var name = f.querySelector('#name').value;
-      var email = f.querySelector('#email').value;
-      var phone = f.querySelector('#phone').value || 'Non renseigné';
-      var date = f.querySelector('#date').value;
-      var people = f.querySelector('#people').value;
-      var message = f.querySelector('#message').value || '';
-      var visit = document.querySelector('.visit-hero__title').textContent.trim();
-      var subject = encodeURIComponent('Demande de réservation — ' + visit);
-      var body = encodeURIComponent(
-        'Bonjour Lara,\n\n' +
-        'Je souhaite réserver la visite : ' + visit + '\n\n' +
-        'Nom : ' + name + '\n' +
-        'Email : ' + email + '\n' +
-        'Téléphone : ' + phone + '\n' +
-        'Date souhaitée : ' + date + '\n' +
-        'Nombre de personnes : ' + people + '\n\n' +
-        (message ? 'Message :\n' + message + '\n\n' : '') +
-        'Merci !\n'
-      );
-      setTimeout(() => {
-        window.location.href = 'mailto:larabreuilh@hotmail.fr?subject=' + subject + '&body=' + body;
-      }, 800);
+      var btn = f.querySelector('.form__submit');
+      btn.disabled = true;
+      btn.textContent = 'Envoi en cours...';
+
+      var emailInput = f.querySelector('#email');
+      var replyTo = f.querySelector('#_replyto');
+      if (replyTo && emailInput) replyTo.value = emailInput.value;
+      var formData = new FormData(f);
+      formData.append('_subject', 'Nouvelle réservation — ' + document.querySelector('.visit-hero__title').textContent.trim());
+
+      fetch('https://formspree.io/f/mlgongyv', {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      }).then(function(response) {
+        if (response.ok) {
+          launchConfetti();
+          var toast = document.querySelector('.toast');
+          if (!toast) { toast = document.createElement('div'); toast.className = 'toast'; document.body.appendChild(toast); }
+          toast.textContent = 'Merci ! Votre demande a bien été envoyée ✓';
+          requestAnimationFrame(function() { toast.classList.add('toast--visible'); setTimeout(function() { toast.classList.remove('toast--visible'); }, 4000); });
+          f.reset();
+          btn.textContent = 'Demande envoyée ✓';
+          setTimeout(function() { btn.textContent = 'Envoyer la demande'; btn.disabled = false; }, 3000);
+        } else {
+          throw new Error('Erreur serveur');
+        }
+      }).catch(function() {
+        var toast = document.querySelector('.toast');
+        if (!toast) { toast = document.createElement('div'); toast.className = 'toast'; document.body.appendChild(toast); }
+        toast.textContent = 'Erreur — veuillez réessayer';
+        requestAnimationFrame(function() { toast.classList.add('toast--visible'); setTimeout(function() { toast.classList.remove('toast--visible'); }, 4000); });
+        btn.textContent = 'Envoyer la demande';
+        btn.disabled = false;
+      });
     });
 
     /* ---- MAGNETIC BUTTONS ---- */
