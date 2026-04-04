@@ -11,7 +11,14 @@
 /LOGO-FNGIC-705x278.png
 /d50a4202-33b2-4fe2-a44d-0a42e3a6c075.JPG
 /ef9c9138-4c1a-44a6-b648-02bb2a9360c6.JPG
+/gustave moreau.jpeg
+/montmartre.jpeg
+/musee d'art moderne.jpeg
+/notre dame.jpeg
+/pere lachaise.jpeg
+/photo bonnet rouge.jpeg
 
 # OS
 .DS_Store
 Thumbs.db
+.vercel
